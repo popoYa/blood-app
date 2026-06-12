@@ -1,4 +1,23 @@
 document.addEventListener('DOMContentLoaded', ()=>{
+  // Theme initialization: use saved setting, otherwise follow system preference
+  const themeToggle = document.getElementById('themeToggle');
+  const applyTheme = (theme) => {
+    if(theme === 'dark') document.documentElement.classList.add('theme-dark');
+    else document.documentElement.classList.remove('theme-dark');
+  };
+  const savedTheme = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
+  applyTheme(initialTheme);
+  if(themeToggle){
+    themeToggle.checked = (initialTheme === 'dark');
+    themeToggle.addEventListener('change', (e)=>{
+      const newTheme = e.target.checked ? 'dark' : 'light';
+      applyTheme(newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+  }
+
   const form = document.getElementById('bpForm');
   const entriesEl = document.getElementById('entries');
   let entries = JSON.parse(localStorage.getItem('bpEntries')||'[]');
