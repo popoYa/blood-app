@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>血壓管理</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>血壓管理</h1>
+    <form id="bpForm">
+      <label>收縮壓<br><input type="number" id="systolic" required></label>
+      <label>舒張壓<br><input type="number" id="diastolic" required></label>
+      <label>脈搏<br><input type="number" id="pulse" required></label>
+      <label>用藥<br>
+        <select id="medication">
+          <option value="無">無</option>
+          <option value="已服藥">已服藥</option>
+          <option value="未服藥">未服藥</option>
+        </select>
+      </label>
+      <label>備註<br><textarea id="notes" rows="3"></textarea></label>
+      <div class="controls">
+        <button type="submit">儲存</button>
+        <button type="button" id="clearAll">清除全部</button>
+      </div>
+    </form>
+
+    <h2>紀錄清單</h2>
+    <ul id="entries"></ul>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
